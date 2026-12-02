@@ -1,0 +1,10 @@
+.hero {
+  background: radial-gradient(circle at 20% 0%, #e4e4ff 0%, transparent 55%),
+    radial-gradient(circle at 90% 30%, #ffe4f3 0%, transparent 50%);
+  padding-block: 5rem 4rem;
+}
+.hero-inner { display: grid; gap: 1.25rem; justify-items: start; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; }
+.hero p { max-width: 520px; color: var(--muted); font-size: 1.1rem; }
+.hero .welcome { color: var(--text); font-weight: 600; }
+.actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: .5rem; }

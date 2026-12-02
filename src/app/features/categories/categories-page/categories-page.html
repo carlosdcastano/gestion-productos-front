@@ -1,0 +1,48 @@
+<div class="container page">
+  <header class="page-header">
+    <div>
+      <h1>Categorías</h1>
+      <p>Así se organiza el catálogo.</p>
+    </div>
+
+    <!--
+      TODO (directive): cuando exista *appIfAdmin, reemplaza este @if por la directiva:
+      <a *appIfAdmin routerLink="/categories/new" class="btn">+ Nueva categoría</a>
+    -->
+    @if (auth.isAdmin()) {
+      <a routerLink="/categories/new" class="btn">+ Nueva categoría</a>
+    }
+  </header>
+
+  @if (error(); as message) {
+    <div class="alert alert-error">
+      {{ message }}
+      <button class="btn btn-ghost btn-sm" type="button" (click)="load()">Reintentar</button>
+    </div>
+  }
+
+  @if (loading()) {
+    <p class="empty">Cargando categorías…</p>
+  } @else if (categories().length === 0) {
+    <p class="empty">Todavía no hay categorías.</p>
+  } @else {
+    <div class="grid">
+      @for (category of categories(); track category.id) {
+        <article class="card category">
+          <h3>{{ category.name }}</h3>
+
+          <!-- TODO (pipe): aplica tu pipe `truncate` a la descripción: category.description | truncate: 80 -->
+          <p>{{ category.description || 'Sin descripción' }}</p>
+
+          <!-- TODO (directive): usa *appIfAdmin en este div en lugar del @if -->
+          @if (auth.isAdmin()) {
+            <div class="row">
+              <a [routerLink]="['/categories', category.id, 'edit']" class="btn btn-ghost btn-sm">Editar</a>
+              <button class="btn btn-danger btn-sm" type="button" (click)="remove(category)">Eliminar</button>
+            </div>
+          }
+        </article>
+      }
+    </div>
+  }
+</div>

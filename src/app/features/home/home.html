@@ -1,0 +1,17 @@
+<section class="hero">
+  <div class="container hero-inner">
+    <span class="badge">Panel de gestión</span>
+    <h1>Organiza tu catálogo<br />sin complicarte.</h1>
+    <p>
+      Administra categorías y productos y mantén tu inventario ordenado desde un solo lugar.
+    </p>
+    @if (auth.user(); as user) {
+      <p class="welcome">Hola, {{ user.name }} 👋</p>
+    } @else {
+      <div class="actions">
+        <a routerLink="/register" class="btn">Crear cuenta</a>
+        <a routerLink="/login" class="btn btn-ghost">Ya tengo cuenta</a>
+      </div>
+    }
+  </div>
+</section>

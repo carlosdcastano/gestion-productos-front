@@ -1,0 +1,42 @@
+<div class="container page narrow">
+  <header class="page-header">
+    <div>
+      <h1>{{ isEdit() ? 'Editar categoría' : 'Nueva categoría' }}</h1>
+    </div>
+  </header>
+
+  @if (loadError()) {
+    <div class="alert alert-error">No se pudo cargar la categoría.</div>
+  } @else {
+    <form class="card form" [formRoot]="categoryForm">
+      @if (error(); as message) {
+        <div class="alert alert-error">{{ message }}</div>
+      }
+
+      <div class="field">
+        <label for="name">Nombre</label>
+        <input id="name" type="text" [formField]="categoryForm.name" />
+        @if (categoryForm.name().touched()) {
+          @for (e of categoryForm.name().errors(); track e.kind) {
+            <span class="error">{{ e.message }}</span>
+          }
+        }
+      </div>
+
+      <div class="field">
+        <label for="description">Descripción (opcional)</label>
+        <textarea id="description" rows="3" [formField]="categoryForm.description"></textarea>
+        @for (e of categoryForm.description().errors(); track e.kind) {
+          <span class="error">{{ e.message }}</span>
+        }
+      </div>
+
+      <div class="row">
+        <button class="btn" type="submit" [disabled]="categoryForm().submitting()">
+          {{ categoryForm().submitting() ? 'Guardando…' : 'Guardar' }}
+        </button>
+        <a routerLink="/categories" class="btn btn-ghost">Cancelar</a>
+      </div>
+    </form>
+  }
+</div>

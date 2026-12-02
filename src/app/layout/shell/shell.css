@@ -1,0 +1,27 @@
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: rgb(255 255 255 / 85%); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner { display: flex; align-items: center; gap: 2rem; height: 64px; }
+.brand { font-weight: 800; font-size: 1.15rem; color: var(--text); letter-spacing: -0.03em; }
+.brand span { color: var(--primary); }
+.brand:hover { text-decoration: none; }
+
+.links { display: flex; gap: .25rem; flex: 1; }
+.links a { color: var(--muted); font-weight: 500; padding: .45rem .8rem; border-radius: 8px; }
+.links a:hover { background: var(--bg); text-decoration: none; }
+.links a.active { color: var(--primary); background: var(--primary-soft); }
+
+.session { display: flex; align-items: center; gap: .6rem; }
+.user { display: flex; align-items: center; gap: .5rem; color: var(--text); font-weight: 600; }
+.user:hover { text-decoration: none; }
+.avatar {
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--primary); color: #fff; font-size: .85rem;
+}
+
+@media (max-width: 700px) {
+  .topbar-inner { gap: .75rem; }
+  .user-name { display: none; }
+}

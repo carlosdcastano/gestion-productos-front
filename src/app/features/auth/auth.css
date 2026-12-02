@@ -1,0 +1,4 @@
+.auth-wrap { display: grid; place-items: center; padding: 3rem 1rem; }
+.auth-card { width: min(420px, 100%); }
+.auth-card header p { color: var(--muted); margin-top: .35rem; }
+.auth-card footer { text-align: center; color: var(--muted); font-size: .9rem; }

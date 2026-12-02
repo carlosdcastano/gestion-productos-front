@@ -1,0 +1,2 @@
+.narrow { max-width: 560px; }
+.row { display: flex; gap: .5rem; }

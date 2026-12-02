@@ -1,0 +1,29 @@
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a routerLink="/" class="brand">◆ Gestión<span>Pro</span></a>
+
+    <nav class="links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+      <a routerLink="/categories" routerLinkActive="active">Categorías</a>
+      <!-- Aquí se añadirá el enlace de Productos cuando exista su ruta. -->
+    </nav>
+
+    <div class="session">
+      @if (auth.user(); as user) {
+        <span class="user">
+          <span class="avatar">{{ user.name.charAt(0).toUpperCase() }}</span>
+          <span class="user-name">{{ user.name }}</span>
+          @if (auth.isAdmin()) { <span class="badge">admin</span> }
+        </span>
+        <button class="btn btn-ghost btn-sm" type="button" (click)="auth.logout()">Salir</button>
+      } @else {
+        <a routerLink="/login" class="btn btn-ghost btn-sm">Iniciar sesión</a>
+        <a routerLink="/register" class="btn btn-sm">Registrarse</a>
+      }
+    </div>
+  </div>
+</header>
+
+<main>
+  <router-outlet />
+</main>
